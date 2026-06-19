@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightSmile Dental — Pinellas Park, FL</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F7F4EF;
+    --navy: #0D1B2A;
+    --teal: #1A7A6E;
+    --teal-light: #23A494;
+    --gold: #C9A84C;
+    --warm-white: #FDFBF8;
+    --gray: #6B7280;
+    --light-gray: #E8E4DE;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--navy);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(253,251,248,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light-gray);
+    padding: 0 5%;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--gray);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal);
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--teal-light) !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 72px 5% 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(26,122,110,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1.5px;
+    background: var(--teal);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--teal);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--gray);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--teal); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--navy);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    border-bottom: 1px solid var(--navy);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--teal); border-color: var(--teal); }
+
+  /* SIGNATURE: the tooth-outline stat card floating in hero */
+  .hero-visual {
+    position: relative;
+    height: 520px;
+  }
+  .hero-img-card {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1A7A6E 0%, #0D4A44 100%);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    display: flex; align-items: flex-end;
+  }
+  .hero-img-card svg.tooth-bg {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 280px; opacity: 0.06;
+  }
+  .hero-img-inner {
+    padding: 2rem;
+    width: 100%;
+    position: relative; z-index: 1;
+  }
+  .hero-quote {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-style: italic;
+    color: white;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+  .hero-quote-author {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  /* floating stat cards */
+  .stat-card {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  .stat-card-1 { top: 32px; right: -20px; }
+  .stat-card-2 { top: 180px; left: -24px; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--teal);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--gray);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-top: 4px;
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--navy);
+    padding: 20px 5%;
+    display: flex; align-items: center; justify-content: center;
+    gap: 3rem; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .trust-dot { width: 6px; height: 6px; background: var(--teal-light); border-radius: 50%; }
+
+  /* SERVICES */
+  .section { padding: 100px 5%; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--gray);
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.7;
+  }
+  .services-header { margin-bottom: 3.5rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--light-gray);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--warm-white);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .service-card:hover { background: var(--cream); }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--cream);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.4rem;
+  }
+  .service-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .service-desc {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+  .service-arrow {
+    position: absolute;
+    bottom: 2rem; right: 2rem;
+    color: var(--teal);
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .service-card:hover .service-arrow { opacity: 1; transform: translate(3px, -3px); }
+
+  /* PROCESS */
+  .process-section { background: var(--cream); }
+  .process-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .process-steps { display: flex; flex-direction: column; gap: 0; }
+  .process-step {
+    display: flex; gap: 1.5rem;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--light-gray);
+    cursor: pointer;
+    transition: padding-left 0.2s;
+  }
+  .process-step:last-child { border-bottom: none; }
+  .process-step:hover { padding-left: 8px; }
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--light-gray);
+    min-width: 40px;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .process-step:hover .step-num { color: var(--teal); }
+  .step-content {}
+  .step-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .step-desc {
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+  .process-visual {
+    background: var(--navy);
+    border-radius: 24px;
+    padding: 3rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .process-visual::after {
+    content: '🦷';
+    position: absolute;
+    font-size: 10rem;
+    bottom: -20px; right: -20px;
+    opacity: 0.06;
+  }
+  .process-visual-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-style: italic;
+    line-height: 1.3;
+    margin-bottom: 2rem;
+  }
+  .insurance-list { display: flex; flex-direction: column; gap: 0.8rem; }
+  .insurance-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  .ins-check { color: var(--teal-light); font-size: 1rem; }
+
+  /* REVIEWS */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .review-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 2rem;
+  }
+  .review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .review-text {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--navy);
+    margin-bottom: 1.2rem;
+  }
+  .review-author {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gray);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--teal);
+    padding: 100px 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 60%);
+  }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    font-weight: 500;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .cta-sub { color: rgba(255,255,255,0.7); font-size: 1rem; margin-bottom: 2.5rem; position: relative; }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-white {
+    background: white;
+    color: var(--teal);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: inline-block;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .btn-outline-white {
+    border: 1.5px solid rgba(255,255,255,0.5);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-outline-white:hover { border-color: white; background: rgba(255,255,255,0.08); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    padding: 60px 5% 30px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 30px;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.8rem;
+  }
+  .footer-logo span { color: var(--teal-light); }
+  .footer-tagline { font-size: 0.85rem; line-height: 1.6; }
+  .footer-col-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 1.2rem;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--teal-light); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-badge {
+    background: rgba(255,255,255,0.05);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-visual { height: 300px; }
+    .stat-card-2 { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Bright<span>Smile</span> Dental</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How it works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#book" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Pinellas Park, FL · Est. 2008</div>
+    <h1 class="hero-title">
+      Your smile,<br>
+      <em>reimagined.</em>
+    </h1>
+    <p class="hero-sub">Gentle, modern dental care for the whole family. From cleanings to full smile transformations — we make every visit feel easy.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn-primary">Book your visit →</a>
+      <a href="tel:7273340672" class="btn-ghost">Call (727) 334-0672</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img-card">
+      <svg class="tooth-bg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 10C60 10 20 40 20 80C20 100 30 115 35 130C45 160 50 200 65 210C72 214 80 208 85 195C90 182 95 175 100 175C105 175 110 182 115 195C120 208 128 214 135 210C150 200 155 160 165 130C170 115 180 100 180 80C180 40 140 10 100 10Z" fill="white"/>
+      </svg>
+      <div class="hero-img-inner">
+        <p class="hero-quote">"The best dental experience I've had in 20 years."</p>
+        <p class="hero-quote-author">— Maria T., Patient since 2019</p>
+      </div>
+    </div>
+    <div class="stat-card stat-card-1">
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Google Rating · 340+ reviews</div>
+    </div>
+    <div class="stat-card stat-card-2">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Years serving Pinellas Park</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-dot"></span> Aetna accepted</div>
+  <div class="trust-item"><span class="trust-dot"></span> Cigna accepted</div>
+  <div class="trust-item"><span class="trust-dot"></span> Delta Dental accepted</div>
+  <div class="trust-item"><span class="trust-dot"></span> Medicare Advantage</div>
+  <div class="trust-item"><span class="trust-dot"></span> Humana accepted</div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What we offer</div>
+    <h2 class="section-title">Everything your smile needs</h2>
+    <p class="section-sub">From your first cleaning to your dream smile, our team handles it all under one roof.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-icon">🧹</div>
+      <div class="service-name">Preventive Care</div>
+      <p class="service-desc">Cleanings, exams, X-rays and fluoride treatments to keep your teeth healthy for life.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Cosmetic Dentistry</div>
+      <p class="service-desc">Whitening, veneers, and bonding to craft the confident smile you've always wanted.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔩</div>
+      <div class="service-name">Dental Implants</div>
+      <p class="service-desc">Permanent, natural-looking tooth replacements that feel and function just like real teeth.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">😬</div>
+      <div class="service-name">Orthodontics</div>
+      <p class="service-desc">Traditional braces and clear aligners for kids, teens, and adults seeking straighter smiles.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🦷</div>
+      <div class="service-name">Restorative</div>
+      <p class="service-desc">Fillings, crowns, bridges, and root canals that restore function and look completely natural.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚨</div>
+      <div class="service-name">Emergency Care</div>
+      <p class="service-desc">Same-day appointments for toothaches, broken teeth, and dental emergencies. Call us now.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process-section" id="process">
+  <div class="process-grid">
+    <div class="reveal">
+      <div class="section-label">How it works</div>
+      <h2 class="section-title">Your first visit,<br>step by step</h2>
+      <div class="process-steps" style="margin-top: 2.5rem;">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <div class="step-name">Book online in 60 seconds</div>
+            <p class="step-desc">Pick a time that works for you. New patient slots available as soon as tomorrow.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <div class="step-name">Complete paperwork digitally</div>
+            <p class="step-desc">We email your forms beforehand so you walk in ready — no clipboard stress.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <div class="step-name">Meet your care team</div>
+            <p class="step-desc">Your dentist walks you through every finding and answers every question.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <div class="step-name">Leave with a clear plan</div>
+            <p class="step-desc">No surprise bills. You know the cost, timeline, and next steps before you leave.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="process-visual">
+        <p class="process-visual-title">"We accept most major insurance plans."</p>
+        <div class="insurance-list">
+          <div class="insurance-item">Aetna <span class="ins-check">✓ Accepted</span></div>
+          <div class="insurance-item">Cigna <span class="ins-check">✓ Accepted</span></div>
+          <div class="insurance-item">Delta Dental <span class="ins-check">✓ Accepted</span></div>
+          <div class="insurance-item">Guardian <span class="ins-check">✓ Accepted</span></div>
+          <div class="insurance-item">Humana <span class="ins-check">✓ Accepted</span></div>
+          <div class="insurance-item">Medicare Advantage <span class="ins-check">✓ Accepted</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <div class="reveal">
+    <div class="section-label">Patient stories</div>
+    <h2 class="section-title">Why Pinellas Park trusts us</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I had serious dental anxiety for years. This team made me feel completely at ease. Best decision I ever made."</p>
+      <div class="review-author">James R. · Google Review</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"From booking to checkout, everything was seamless. They explained every step and the office is spotless."</p>
+      <div class="review-author">Sandra M. · Google Review</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Got an emergency appointment same day. They fixed my cracked tooth and I was back at work by noon."</p>
+      <div class="review-author">David K. · Google Review</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="book">
+  <h2 class="cta-title reveal">Ready for a healthier smile?</h2>
+  <p class="cta-sub reveal">New patient appointments available this week. It takes 60 seconds to book.</p>
+  <div class="cta-actions reveal">
+    <a href="#" class="btn-white">Book appointment →</a>
+    <a href="tel:7273340672" class="btn-outline-white">Call (727) 334-0672</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Bright<span>Smile</span> Dental</div>
+      <p class="footer-tagline">Serving Pinellas Park and the surrounding Tampa Bay area since 2008. Accepting new patients of all ages.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Preventive Care</a></li>
+        <li><a href="#">Cosmetic Dentistry</a></li>
+        <li><a href="#">Dental Implants</a></li>
+        <li><a href="#">Orthodontics</a></li>
+        <li><a href="#">Emergency Care</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Practice</div>
+      <ul class="footer-links">
+        <li><a href="#">Our team</a></li>
+        <li><a href="#">Insurance</a></li>
+        <li><a href="#">Patient resources</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">7000 66th Street North</a></li>
+        <li><a href="#">Pinellas Park, FL 33781</a></li>
+        <li><a href="tel:7273340672">(727) 334-0672</a></li>
+        <li><a href="#">Mon–Fri: 8am – 6pm</a></li>
+        <li><a href="#">Sat: 8am – 2pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 BrightSmile Dental. All rights reserved.</span>
+    <span class="footer-badge">Designed by TeenaDesigns.co</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
